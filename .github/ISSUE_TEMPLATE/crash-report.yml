@@ -1,0 +1,62 @@
+name: Crash report
+description: App crash hui — Diagnostics se report attach karo
+title: "[crash] "
+labels: ["crash"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        **Report banane ka tarika (2 minute):**
+
+        1. App kholo → Settings → **Diagnostics**
+        2. **Preview report** dabao — poora text padho
+        3. **Save** dabao → file `nijatva-diagnostics-....txt` save ho jayegi
+        4. Wahi file yahan neeche attach karo
+
+        Report me koi account, koi device id, koi location nahi hoti. Paths aur
+        numbers redact hote hain. Aap pehle padh sakte ho ki kya ja raha hai.
+
+  - type: textarea
+    id: what-happened
+    attributes:
+      label: Kya kar rahe the jab crash hui?
+      description: 2-3 line kaafi hai. Screen ka naam aur aakhri button jo dabaya.
+      placeholder: "Vault khola, biometric diya, phir crash ho gayi."
+    validations:
+      required: true
+
+  - type: input
+    id: app-version
+    attributes:
+      label: App version
+      description: Diagnostics screen pe "version" line se
+      placeholder: "1.0.3 (code 12)"
+    validations:
+      required: true
+
+  - type: input
+    id: android
+    attributes:
+      label: Android version aur device
+      placeholder: "Android 14, Pixel 6a"
+    validations:
+      required: true
+
+  - type: textarea
+    id: report
+    attributes:
+      label: Report file
+      description: File ko is box me drag karo (ya text paste karo)
+      render: text
+    validations:
+      required: false
+
+  - type: checkboxes
+    id: consent
+    attributes:
+      label: Confirm
+      options:
+        - label: Maine report padh li hai, aur main ise voluntarily bhej raha/rahi hoon
+          required: true
+        - label: Report me mere personal file paths ya numbers nahi hain (ya maine raw bheja hai jaan-boojh kar)
+          required: false
