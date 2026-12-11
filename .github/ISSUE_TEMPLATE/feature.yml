@@ -1,0 +1,32 @@
+name: Feature request
+description: Suggest something, or point out where an app falls short
+title: "[feature] "
+labels: ["enhancement"]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: What is the problem?
+      description: Describe the situation, not the solution.
+      placeholder: "I keep losing track of which note I edited last."
+    validations:
+      required: true
+
+  - type: textarea
+    id: idea
+    attributes:
+      label: What would you like to happen?
+    validations:
+      required: false
+
+  - type: checkboxes
+    id: constraints
+    attributes:
+      label: This must stay true
+      options:
+        - label: The feature works with the network off
+          required: true
+        - label: It needs no account, no cloud and no analytics
+          required: true
+        - label: The app still works if a sibling Nijatva app is not installed
+          required: true
